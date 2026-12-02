@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Can Jet Customer Dashboard</title>
+<script src="https://d3js.org/d3.v7.min.js"></script>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"/>
+
+
+<link rel="stylesheet" href="./styles.css">
+<style>
+
+</style>
+</head>
+<body>
+
+<header>
+    <div class="brand">
+        <span class="brand-mark">≋</span>
+        <span>CanJet</span>
+    </div>
+
+    <nav>
+        <a href="#" class="active">
+            <span class="material-symbols-outlined nav-icon" aria-hidden="true">dashboard_2</span>
+            <span>Dashboard</span>
+        </a>
+    </nav>
+</header>
+
+<main>
+
+<section id="dashboard" class="page active">
+
+
+    <div class="heading">
+        <h1>Customer Happiness Dashboard</h1>
+        <p>Customer satisfaction and airline service performance</p>
+    </div>
+
+
+    <!-- Dashboard numbers -->
+    <div class="kpis">
+        <div class="kpi">
+            <label>Loyal customers</label>
+            <strong id="loyal">-</strong>
+        </div>
+
+
+        <div class="kpi">
+            <label>Total flight distance</label>
+            <strong id="distance">-</strong>
+        </div>
+
+
+        <div class="kpi">
+            <label>Customers with no delays</label>
+            <strong id="no-delay">-</strong>
+        </div>
+    </div>
+
+
+    <!-- Chart containers -->
+    <div class="charts">
+
+
+        <article class="panel">
+            <h2>1. Distance Travelled by Each Customer</h2>
+            <p>Flight distance for each customer ID</p>
+            <div id="chart1" class="chart"></div>
+        </article>
+
+
+        <article class="panel">
+            <h2>2. Customer Satisfaction</h2>
+            <p>Satisfied and neutral or dissatisfied responses</p>
+            <div id="chart2" class="chart"></div>
+        </article>
+
+
+        <article class="panel">
+            <h2 id="chart3-title">3. Satisfaction Levels by Category</h2>
+            <p>Number of customer ratings from 1 to 5</p>
+
+
+            <div class="select-row">
+                <select id="category">
+                    <option>Checkin service</option>
+                    <option>Ease of Online booking</option>
+                    <option>Gate location</option>
+                    <option>On-board service</option>
+                    <option>Baggage handling</option>
+                </select>
+            </div>
+
+
+            <div id="chart3" class="chart"></div>
+        </article>
+
+
+        <article class="panel">
+            <h2>4. Total Delay and Time Convenience</h2>
+            <p>Drag over points to select customers</p>
+            <div id="chart4" class="chart"></div>
+        </article>
+
+
+        <article class="panel">
+            <h2>5. Average Satisfaction by Seat Class</h2>
+            <p>Average satisfaction score for each class</p>
+            <div id="chart5" class="chart"></div>
+        </article>
+
+
+        <article class="panel">
+            <h2>6. Ticket Prices for First 15 Disloyal Customers</h2>
+            <p>Stacked ticket prices by customer ID</p>
+            <div id="chart6" class="chart"></div>
+        </article>
+
+
+    </div>
+
+
+    <p class="foot">
+        Data Source: customer satisfaction dataset supplied by developers
+    </p>
+
+
+</section>
+
+</main>
+
+<div id="tip" class="tip"></div>
+
+<script>
+
+
+// Project data used by the charts
+const data = [
+  {
+    id: 1,
+    "Customer Type": "Loyal Customer",
+    Class: "Business",
+    "Flight Distance": 1850,
+    satisfaction: "satisfied",
+    "Checkin service": 5,
+    "Ease of Online booking": 4,
+    "Gate location": 3,
+    "On-board service": 5,
+    "Baggage handling": 4,
+    "Departure/Arrival time convenient": 4,
+    "Departure Delay in Minutes": 0,
+    "Arrival Delay in Minutes": 0,
+    "Total Departure and Arrival Delay in Minutes": 0,
+    "Average Satisfaction": 4.2,
+    "1st Ticket Price": 450,
+    "2nd Ticket Price": 300,
+    "3rd Ticket Price": 200,
+    "4th Ticket Price": 150
+  },
+  {
+    id: 2,
+    "Customer Type": "disloyal Customer",
+    Class: "Eco",
+    "Flight Distance": 420,
+    satisfaction: "neutral or dissatisfied",
+    "Checkin service": 2,
+    "Ease of Online booking": 3,
+    "Gate location": 2,
+    "On-board service": 2,
+    "Baggage handling": 3,
+    "Departure/Arrival time convenient": 2,
+    "Departure Delay in Minutes": 0,
+    "Arrival Delay in Minutes": 0,
+    "Total Departure and Arrival Delay in Minutes": 0,
+    "Average Satisfaction": 2.3,
+    "1st Ticket Price": 275,
+    "2nd Ticket Price": 500,
+    "3rd Ticket Price": 385,
+    "4th Ticket Price": 285
+  },
+  {
+    id: 3,
+    "Customer Type": "Loyal Customer",
+    Class: "Eco Plus",
+    "Flight Distance": 960,
+    satisfaction: "satisfied",
+    "Checkin service": 4,
+    "Ease of Online booking": 4,
+    "Gate location": 4,
+    "On-board service": 4,
+    "Baggage handling": 5,
+    "Departure/Arrival time convenient": 4,
+    "Departure Delay in Minutes": 0,
+    "Arrival Delay in Minutes": 0,
+    "Total Departure and Arrival Delay in Minutes": 0,
+    "Average Satisfaction": 4.2,
+    "1st Ticket Price": 300,
+    "2nd Ticket Price": 210,
+    "3rd Ticket Price": 150,
+    "4th Ticket Price": 100
+  },
+  {
+    id: 4,
+    "Customer Type": "disloyal Customer",
+    Class: "Eco",
+    "Flight Distance": 310,
+    satisfaction: "satisfied",
+    "Checkin service": 4,
+    "Ease of Online booking": 2,
+    "Gate location": 3,
+    "On-board service": 2,
+    "Baggage handling": 2,
+    "Departure/Arrival time convenient": 1,
+    "Departure Delay in Minutes": 45,
+    "Arrival Delay in Minutes": 50,
+    "Total Departure and Arrival Delay in Minutes": 95,
+    "Average Satisfaction": 1.8,
+    "1st Ticket Price": 100,
+    "2nd Ticket Price": 398,
+    "3rd Ticket Price": 103,
+    "4th Ticket Price": 298
+  },
+  {
+    id: 5,
+    "Customer Type": "Loyal Customer",
+    Class: "Business",
+    "Flight Distance": 2400,
+    satisfaction: "satisfied",
+    "Checkin service": 1,
+    "Ease of Online booking": 5,
+    "Gate location": 4,
+    "On-board service": 5,
+    "Baggage handling": 5,
+    "Departure/Arrival time convenient": 5,
+    "Departure Delay in Minutes": 45,
+    "Arrival Delay in Minutes": 15,
+    "Total Departure and Arrival Delay in Minutes": 55,
+    "Average Satisfaction": 4.8,
+    "1st Ticket Price": 1000,
+    "2nd Ticket Price": 600,
+    "3rd Ticket Price": 400,
+    "4th Ticket Price": 1200
+  },
+  {
+    id: 6,
+    "Customer Type": "Loyal Customer",
+    Class: "Eco Plus",
+    "Flight Distance": 780,
+    satisfaction: "neutral or dissatisfied",
+    "Checkin service": 3,
+    "Ease of Online booking": 2,
+    "Gate location": 3,
+    "On-board service": 3,
+    "Baggage handling": 2,
+    "Departure/Arrival time convenient": 3,
+    "Departure Delay in Minutes": 10,
+    "Arrival Delay in Minutes": 5,
+    "Total Departure and Arrival Delay in Minutes": 15,
+    "Average Satisfaction": 2.7,
+    "1st Ticket Price": 473,
+    "2nd Ticket Price": 308,
+    "3rd Ticket Price": 289,
+    "4th Ticket Price": 400
+  },
+  {
+  id: 7,
+    "Customer Type": "disloyal Customer",
+    Class: "Eco",
+    "Flight Distance": 1500,
+    satisfaction: "satisfied",
+    "Checkin service": 5,
+    "Ease of Online booking": 4,
+    "Gate location": 5,
+    "On-board service": 4,
+    "Baggage handling": 5,
+    "Departure/Arrival time convenient": 4,
+    "Departure Delay in Minutes": 0,
+    "Arrival Delay in Minutes": 0,
+    "Total Departure and Arrival Delay in Minutes": 0,
+    "Average Satisfaction": 4.6,
+    "1st Ticket Price": 350,
+    "2nd Ticket Price": 400,
+    "3rd Ticket Price": 300,
+    "4th Ticket Price": 250
+  },
+  {
+    id: 8,
+    "Customer Type": "Loyal Customer",
+    Class: "Business",
+    "Flight Distance": 2000,
+    satisfaction: "neutral or dissatisfied",
+    "Checkin service": 2,
+    "Ease of Online booking": 3,
+    "Gate location": 2,
+    "On-board service": 3,
+    "Baggage handling": 2,  
+    "Departure/Arrival time convenient": 3,
+    "Departure Delay in Minutes": 30,
+    "Arrival Delay in Minutes": 20,
+    "Total Departure and Arrival Delay in Minutes": 50,
+    "Average Satisfaction": 2.4,
+    "1st Ticket Price": 800,
+    "2nd Ticket Price": 600,
+    "3rd Ticket Price": 400,
+    "4th Ticket Price": 1200
+  },
+  {
+    id: 9,
+    "Customer Type": "Loyal Customer",
+    Class: "Business",
+    "Flight Distance": 2759,
+    satisfaction: "neutral or dissatisfied",
+    "Checkin service": 2,
+    "Ease of Online booking": 2,
+    "Gate location": 1,
+    "On-board service": 4,
+    "Baggage handling": 3,  
+    "Departure/Arrival time convenient": 1,
+    "Departure Delay in Minutes": 40,
+    "Arrival Delay in Minutes": 20,
+    "Total Departure and Arrival Delay in Minutes": 50,
+    "Average Satisfaction": 2.4,
+    "1st Ticket Price": 1000,
+    "2nd Ticket Price": 3200,
+    "3rd Ticket Price": 400,
+    "4th Ticket Price": 1300
+  },
+   {
+    id: 10,
+    "Customer Type": "Loyal Customer",
+    Class: "Business",
+    "Flight Distance": 1720,
+    satisfaction: "satisfied",
+    "Checkin service": 4,
+    "Ease of Online booking": 5,
+    "Gate location": 3,
+    "On-board service": 5,
+    "Baggage handling": 4,
+    "Departure/Arrival time convenient": 4,
+    "Departure Delay in Minutes": 0,
+    "Arrival Delay in Minutes": 0,
+    "Total Departure and Arrival Delay in Minutes": 0,
+    "Average Satisfaction": 4.2,
+    "1st Ticket Price": 520,
+    "2nd Ticket Price": 340,
+    "3rd Ticket Price": 260,
+    "4th Ticket Price": 180
+  },
+  {
+    id: 11,
+    "Customer Type": "disloyal Customer",
+    Class: "Eco",
+    "Flight Distance": 540,
+    satisfaction: "neutral or dissatisfied",
+    "Checkin service": 3,
+    "Ease of Online booking": 2,
+    "Gate location": 3,
+    "On-board service": 2,
+    "Baggage handling": 3,
+    "Departure/Arrival time convenient": 2,
+    "Departure Delay in Minutes": 15,
+    "Arrival Delay in Minutes": 20,
+    "Total Departure and Arrival Delay in Minutes": 35,
+    "Average Satisfaction": 2.5,
+    "1st Ticket Price": 190,
+    "2nd Ticket Price": 260,
+    "3rd Ticket Price": 310,
+    "4th Ticket Price": 220
+  },
+  {
+    id: 12,
+    "Customer Type": "Loyal Customer",
+    Class: "Eco Plus",
+    "Flight Distance": 1120,
+    satisfaction: "satisfied",
+    "Checkin service": 4,
+    "Ease of Online booking": 3,
+    "Gate location": 4,
+    "On-board service": 4,
+    "Baggage handling": 4,
+    "Departure/Arrival time convenient": 5,
+    "Departure Delay in Minutes": 5,
+    "Arrival Delay in Minutes": 0,
+    "Total Departure and Arrival Delay in Minutes": 5,
+    "Average Satisfaction": 4.0,
+    "1st Ticket Price": 330,
+    "2nd Ticket Price": 250,
+    "3rd Ticket Price": 180,
+    "4th Ticket Price": 140
+  },
+  {
+    id: 13,
+    "Customer Type": "Loyal Customer",
+    Class: "Business",
+    "Flight Distance": 2980,
+    satisfaction: "satisfied",
+    "Checkin service": 5,
+    "Ease of Online booking": 5,
+    "Gate location": 4,
+    "On-board service": 5,
+    "Baggage handling": 5,
+    "Departure/Arrival time convenient": 5,
+    "Departure Delay in Minutes": 0,
+    "Arrival Delay in Minutes": 0,
+    "Total Departure and Arrival Delay in Minutes": 0,
+    "Average Satisfaction": 4.8,
+    "1st Ticket Price": 1100,
+    "2nd Ticket Price": 780,
+    "3rd Ticket Price": 520,
+    "4th Ticket Price": 1350
+  },
+  {
+    id: 14,
+    "Customer Type": "disloyal Customer",
+    Class: "Eco",
+    "Flight Distance": 260,
+    satisfaction: "neutral or dissatisfied",
+    "Checkin service": 2,
+    "Ease of Online booking": 1,
+    "Gate location": 2,
+    "On-board service": 3,
+    "Baggage handling": 2,
+    "Departure/Arrival time convenient": 2,
+    "Departure Delay in Minutes": 60,
+    "Arrival Delay in Minutes": 75,
+    "Total Departure and Arrival Delay in Minutes": 135,
+    "Average Satisfaction": 2.0,
+    "1st Ticket Price": 120,
+    "2nd Ticket Price": 210,
+    "3rd Ticket Price": 160,
+    "4th Ticket Price": 240
+  },
+  {
+    id: 15,
+    "Customer Type": "Loyal Customer",
+    Class: "Eco",
+    "Flight Distance": 890,
+    satisfaction: "satisfied",
+    "Checkin service": 4,
+    "Ease of Online booking": 4,
+    "Gate location": 3,
+    "On-board service": 4,
+    "Baggage handling": 3,
+    "Departure/Arrival time convenient": 4,
+    "Departure Delay in Minutes": 0,
+    "Arrival Delay in Minutes": 0,
+    "Total Departure and Arrival Delay in Minutes": 0,
+    "Average Satisfaction": 3.7,
+    "1st Ticket Price": 210,
+    "2nd Ticket Price": 180,
+    "3rd Ticket Price": 150,
+    "4th Ticket Price": 130
+  },
+  {
+    id: 16,
+    "Customer Type": "disloyal Customer",
+    Class: "Business",
+    "Flight Distance": 1980,
+    satisfaction: "neutral or dissatisfied",
+    "Checkin service": 3,
+    "Ease of Online booking": 3,
+    "Gate location": 2,
+    "On-board service": 3,
+    "Baggage handling": 3,
+    "Departure/Arrival time convenient": 3,
+    "Departure Delay in Minutes": 25,
+    "Arrival Delay in Minutes": 30,
+    "Total Departure and Arrival Delay in Minutes": 55,
+    "Average Satisfaction": 2.8,
+    "1st Ticket Price": 640,
+    "2nd Ticket Price": 520,
+    "3rd Ticket Price": 410,
+    "4th Ticket Price": 880
+  },
+  {
+    id: 17,
+    "Customer Type": "Loyal Customer",
+    Class: "Eco Plus",
+    "Flight Distance": 1340,
+    satisfaction: "satisfied",
+    "Checkin service": 5,
+    "Ease of Online booking": 4,
+    "Gate location": 4,
+    "On-board service": 4,
+    "Baggage handling": 5,
+    "Departure/Arrival time convenient": 4,
+    "Departure Delay in Minutes": 0,
+    "Arrival Delay in Minutes": 5,
+    "Total Departure and Arrival Delay in Minutes": 5,
+    "Average Satisfaction": 4.3,
+    "1st Ticket Price": 380,
+    "2nd Ticket Price": 290,
+    "3rd Ticket Price": 220,
+    "4th Ticket Price": 170
+  },
+  {
+    id: 18,
+    "Customer Type": "Loyal Customer",
+    Class: "Business",
+    "Flight Distance": 2150,
+    satisfaction: "neutral or dissatisfied",
+    "Checkin service": 3,
+    "Ease of Online booking": 2,
+    "Gate location": 3,
+    "On-board service": 2,
+    "Baggage handling": 3,
+    "Departure/Arrival time convenient": 2,
+    "Departure Delay in Minutes": 90,
+    "Arrival Delay in Minutes": 110,
+    "Total Departure and Arrival Delay in Minutes": 200,
+    "Average Satisfaction": 2.5,
+    "1st Ticket Price": 900,
+    "2nd Ticket Price": 700,
+    "3rd Ticket Price": 450,
+    "4th Ticket Price": 1250
+  },
+  {
+    id: 19,
+    "Customer Type": "disloyal Customer",
+    Class: "Eco",
+    "Flight Distance": 730,
+    satisfaction: "satisfied",
+    "Checkin service": 4,
+    "Ease of Online booking": 4,
+    "Gate location": 4,
+    "On-board service": 3,
+    "Baggage handling": 4,
+    "Departure/Arrival time convenient": 4,
+    "Departure Delay in Minutes": 0,
+    "Arrival Delay in Minutes": 0,
+    "Total Departure and Arrival Delay in Minutes": 0,
+    "Average Satisfaction": 3.8,
+    "1st Ticket Price": 240,
+    "2nd Ticket Price": 310,
+    "3rd Ticket Price": 270,
+    "4th Ticket Price": 200
+  },
+  {
+    id: 20,
+    "Customer Type": "Loyal Customer",
+    Class: "Eco",
+    "Flight Distance": 380,
+    satisfaction: "neutral or dissatisfied",
+    "Checkin service": 2,
+    "Ease of Online booking": 3,
+    "Gate location": 2,
+    "On-board service": 2,
+    "Baggage handling": 2,
+    "Departure/Arrival time convenient": 3,
+    "Departure Delay in Minutes": 20,
+    "Arrival Delay in Minutes": 10,
+    "Total Departure and Arrival Delay in Minutes": 30,
+    "Average Satisfaction": 2.3,
+    "1st Ticket Price": 150,
+    "2nd Ticket Price": 220,
+    "3rd Ticket Price": 180,
+    "4th Ticket Price": 160
+  }
+];
+
+
+const colors = {
+    red: "#EA3546",
+    navy: "#18324a",
+    turquoise: "#43BCCD",
+    yellow: "#F9C80E",
+    purple: "#662E9B"
+};
+
+
+const categories = [
+    "Checkin service",
+    "Ease of Online booking",
+    "Gate location",
+    "On-board service",
+    "Baggage handling"
+];
+
+
+const tickets = [
+    "1st Ticket Price",
+    "2nd Ticket Price",
+    "3rd Ticket Price",
+    "4th Ticket Price"
+];
+
+
+const tip = d3.select("#tip");
+
+
+// Display chart information when hovering
+function showTip(event, text) {
+    tip.style("display", "block")
+        .html(text)
+        .style("left", (event.clientX + 12) + "px")
+        .style("top", (event.clientY + 12) + "px");
+}
+
+
+function hideTip() {
+    tip.style("display", "none");
+}
+
+
+// Create an SVG for each chart
+function makeSvg(id, height = 220) {
+    const el = document.querySelector(id);
+    el.innerHTML = "";
+
+
+    const width = Math.max(270, el.clientWidth);
+
+
+    const svg = d3.select(el)
+        .append("svg")
+        .attr("viewBox", `0 0 ${width} ${height}`);
+
+
+    return { svg, width, height };
+}
+
+
+// Chart 1: Customer flight distance
+function chart1() {
+    const { svg, width } = makeSvg("#chart1", 230);
+
+
+    const m = { t: 12, r: 12, b: 35, l: 42 };
+    const w = width - m.l - m.r;
+    const h = 230 - m.t - m.b;
+
+
+    const g = svg.append("g")
+        .attr("transform", `translate(${m.l},${m.t})`);
+
+
+    const x = d3.scaleLinear()
+        .domain(d3.extent(data, d => d.id))
+        .range([0, w]);
+
+
+    const y = d3.scaleLinear()
+        .domain([0, d3.max(data, d => d["Flight Distance"])])
+        .nice()
+        .range([h, 0]);
+
+
+    g.append("g")
+        .attr("transform", `translate(0,${h})`)
+        .call(d3.axisBottom(x).ticks(5).tickFormat(d3.format("d")));
+
+
+    g.append("g")
+        .call(d3.axisLeft(y).ticks(4));
+
+
+    g.append("path")
+        .datum(data)
+        .attr("fill", "none")
+        .attr("stroke", colors.turquoise)
+        .attr("stroke-width", 2)
+        .attr("d", d3.line()
+            .x(d => x(d.id))
+            .y(d => y(d["Flight Distance"]))
+        );
+
+
+    g.selectAll("circle")
+        .data(data)
+        .join("circle")
+        .attr("cx", d => x(d.id))
+        .attr("cy", d => y(d["Flight Distance"]))
+        .attr("r", 3)
+        .attr("fill", colors.yellow)
+        .on("mousemove", (e, d) =>
+            showTip(e, `Customer ${d.id}<br>Distance: ${d["Flight Distance"]}`)
+        )
+        .on("mouseleave", hideTip);
+}
+
+
+// Chart 2: Customer satisfaction
+function chart2() {
+    const { svg, width } = makeSvg("#chart2", 230);
+
+
+    const counts = Array.from(
+        d3.rollup(data, v => v.length, d => d.satisfaction),
+        ([name, value]) => ({ name, value })
+    );
+
+
+    const r = 76;
+
+
+    const g = svg.append("g")
+        .attr("transform", `translate(${width / 2},110)`);
+
+
+    const pie = d3.pie()
+        .value(d => d.value);
+
+
+    const arc = d3.arc()
+        .innerRadius(35)
+        .outerRadius(r);
+
+
+    g.selectAll("path")
+        .data(pie(counts))
+        .join("path")
+        .attr("d", arc)
+        .attr("fill", d =>
+            d.data.name === "satisfied" ? colors.turquoise : colors.yellow
+        )
+        .attr("stroke", "white")
+        .attr("stroke-width", 2)
+        .on("mousemove", (e, d) =>
+            showTip(e, `${d.data.name}<br>${d.data.value} customers`)
+        )
+        .on("mouseleave", hideTip);
+}
+
+
+// Chart 3: Satisfaction levels by category
+function chart3(category) {
+    const { svg, width } = makeSvg("#chart3", 210);
+
+
+    const counts = d3.rollup(
+        data,
+        v => v.length,
+        d => d[category]
+    );
+
+
+    const vals = [1, 2, 3, 4, 5].map(n => ({
+        n,
+        count: counts.get(n) || 0
+    }));
+
+
+    const m = { t: 12, r: 8, b: 35, l: 35 };
+    const w = width - m.l - m.r;
+    const h = 210 - m.t - m.b;
+
+
+    const g = svg.append("g")
+        .attr("transform", `translate(${m.l},${m.t})`);
+
+
+    const x = d3.scaleBand()
+        .domain(vals.map(d => d.n))
+        .range([0, w])
+        .padding(.2);
+
+
+    const y = d3.scaleLinear()
+        .domain([0, d3.max(vals, d => d.count)])
+        .nice()
+        .range([h, 0]);
+
+
+    g.append("g")
+        .attr("transform", `translate(0,${h})`)
+        .call(d3.axisBottom(x));
+
+
+    g.append("g")
+        .call(d3.axisLeft(y).ticks(4));
+
+
+    g.selectAll("rect")
+        .data(vals)
+        .join("rect")
+        .attr("x", d => x(d.n))
+        .attr("y", d => y(d.count))
+        .attr("width", x.bandwidth())
+        .attr("height", d => h - y(d.count))
+        .attr("fill", colors.turquoise)
+        .on("mousemove", (e, d) =>
+            showTip(e, `Rating ${d.n}<br>${d.count} customers`)
+        )
+        .on("mouseleave", hideTip);
+
+
+    document.querySelector("#chart3-title").textContent =
+        "3. Satisfaction Levels: " + category;
+}
+
+
+// Chart 4: Delay and time convenience
+function chart4() {
+    const { svg, width } = makeSvg("#chart4", 230);
+
+
+    const m = { t: 12, r: 12, b: 38, l: 45 };
+    const w = width - m.l - m.r;
+    const h = 230 - m.t - m.b;
+
+
+    const g = svg.append("g")
+        .attr("transform", `translate(${m.l},${m.t})`);
+
+
+    const x = d3.scaleLinear()
+        .domain([0, d3.max(data, d =>
+            d["Total Departure and Arrival Delay in Minutes"]
+        ) || 1])
+        .nice()
+        .range([0, w]);
+
+
+    const y = d3.scaleLinear()
+        .domain([0, 5])
+        .range([h, 0]);
+
+
+    g.append("g")
+        .attr("transform", `translate(0,${h})`)
+        .call(d3.axisBottom(x).ticks(5));
+
+
+    g.append("g")
+        .call(d3.axisLeft(y).ticks(5));
+
+
+    const points = g.selectAll("circle")
+        .data(data)
+        .join("circle")
+        .attr("cx", d =>
+            x(d["Total Departure and Arrival Delay in Minutes"])
+        )
+        .attr("cy", d =>
+            y(d["Departure/Arrival time convenient"])
+        )
+        .attr("r", 4)
+        .attr("fill", d =>
+            d.satisfaction === "satisfied" ? colors.turquoise : colors.yellow
+        )
+        .attr("opacity", .8)
+        .on("mousemove", (e, d) =>
+            showTip(e, `Customer ${d.id}<br>Total delay: ${d["Total Departure and Arrival Delay in Minutes"]}<br>Convenience: ${d["Departure/Arrival time convenient"]}`)
+        )
+        .on("mouseleave", hideTip);
+
+
+    // Brush lets the user select points
+    g.append("g")
+        .call(
+            d3.brush()
+                .extent([[0, 0], [w, h]])
+                .on("brush end", event => {
+                    if (!event.selection) {
+                        points.attr("opacity", .8);
+                        return;
+                    }
+
+
+                    const [[x0, y0], [x1, y1]] = event.selection;
+
+
+                    points.attr("opacity", d => {
+                        const px = x(d["Total Departure and Arrival Delay in Minutes"]);
+                        const py = y(d["Departure/Arrival time convenient"]);
+
+
+                        return px >= x0 && px <= x1 &&
+                               py >= y0 && py <= y1 ? 1 : .12;
+                    });
+                })
+        );
+}
+
+
+// Chart 5: Average satisfaction by seat class
+function chart5() {
+    const { svg, width } = makeSvg("#chart5", 230);
+
+
+    const vals = Array.from(
+        d3.rollup(
+            data,
+            v => d3.mean(v, d => d["Average Satisfaction"]),
+            d => d.Class
+        ),
+        ([name, value]) => ({ name, value })
+    );
+
+
+    const m = { t: 12, r: 10, b: 35, l: 35 };
+    const w = width - m.l - m.r;
+    const h = 230 - m.t - m.b;
+
+
+    const g = svg.append("g")
+        .attr("transform", `translate(${m.l},${m.t})`);
+
+
+    const x = d3.scaleBand()
+        .domain(vals.map(d => d.name))
+        .range([0, w])
+        .padding(.2);
+
+
+    const y = d3.scaleLinear()
+        .domain([0, 5])
+        .range([h, 0]);
+
+
+    g.append("g")
+        .attr("transform", `translate(0,${h})`)
+        .call(d3.axisBottom(x));
+
+
+    g.append("g")
+        .call(d3.axisLeft(y).ticks(5));
+
+
+    g.selectAll("rect")
+        .data(vals)
+        .join("rect")
+        .attr("x", d => x(d.name))
+        .attr("y", d => y(d.value))
+        .attr("width", x.bandwidth())
+        .attr("height", d => h - y(d.value))
+        .attr("fill", colors.turquoise)
+        .on("mousemove", (e, d) =>
+            showTip(e, `${d.name}<br>Average: ${d.value.toFixed(2)}`)
+        )
+        .on("mouseleave", hideTip);
+}
+
+
+// Chart 6: Ticket prices for disloyal customers
+function chart6() {
+    const { svg, width } = makeSvg("#chart6", 230);
+
+
+    const vals = data
+        .filter(d => d["Customer Type"] === "disloyal Customer")
+        .slice(0, 15);
+
+
+    const m = { t: 12, r: 8, b: 38, l: 40 };
+    const w = width - m.l - m.r;
+    const h = 230 - m.t - m.b;
+
+
+    const g = svg.append("g")
+        .attr("transform", `translate(${m.l},${m.t})`);
+
+
+    const stack = d3.stack().keys(tickets)(vals);
+
+
+    const x = d3.scaleBand()
+        .domain(vals.map(d => String(d.id)))
+        .range([0, w])
+        .padding(.12);
+
+
+    const y = d3.scaleLinear()
+        .domain([0, 3000])
+        .range([h, 0]);
+
+
+    const c = d3.scaleOrdinal()
+        .domain(tickets)
+        .range([colors.red, colors.turquoise, colors.yellow, colors.purple]);
+
+
+    g.append("g")
+        .attr("transform", `translate(0,${h})`)
+        .call(d3.axisBottom(x));
+
+
+    g.append("g")
+        .call(d3.axisLeft(y).ticks(4));
+
+
+    g.selectAll("g.layer")
+        .data(stack)
+        .join("g")
+        .attr("fill", d => c(d.key))
+        .selectAll("rect")
+        .data(d => d.map(v => ({
+            key: d.key,
+            values: v,
+            data: v.data
+        })))
+        .join("rect")
+        .attr("x", d => x(String(d.data.id)))
+        .attr("y", d => y(d.values[1]))
+        .attr("height", d =>
+            Math.max(0, y(d.values[0]) - y(d.values[1]))
+        )
+        .attr("width", x.bandwidth())
+        .on("mousemove", (e, d) =>
+            showTip(e, `Customer ${d.data.id}<br>${d.key}: $${(d.values[1] - d.values[0]).toFixed(2)}`)
+        )
+        .on("mouseleave", hideTip);
+}
+
+
+// Update the dashboard values and charts
+function render() {
+    d3.select("#loyal").text(
+        data.filter(d => d["Customer Type"] === "Loyal Customer").length
+    );
+
+
+    d3.select("#distance").text(
+        d3.format(",")(d3.sum(data, d => d["Flight Distance"]))
+    );
+
+
+    d3.select("#no-delay").text(
+        data.filter(d =>
+            d["Departure Delay in Minutes"] === 0 &&
+            d["Arrival Delay in Minutes"] === 0
+        ).length
+    );
+
+
+    chart1();
+    chart2();
+    chart3(document.querySelector("#category").value);
+    chart4();
+    chart5();
+    chart6();
+}
+
+document.querySelector("#category").addEventListener("change", e => {
+    chart3(e.target.value);
+});
+
+
+render();
+
+
+</script>
+</body>
+</html>
