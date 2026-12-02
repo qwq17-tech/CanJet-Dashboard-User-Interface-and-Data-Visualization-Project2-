@@ -1,0 +1,30 @@
+id,Customer Type,Class,Flight Distance,satisfaction,Checkin service,Ease of Online booking,Gate location,On-board service,Baggage handling,Departure/Arrival time convenient,Departure Delay in Minutes,Arrival Delay in Minutes,Total Departure and Arrival Delay in Minutes,Average Satisfaction,1st Ticket Price,2nd Ticket Price,3rd Ticket Price,4th Ticket Price
+1,Loyal Customer,Business,1850,satisfied,5,4,3,5,4,4,0,0,0,4.2,450,300,200,150
+2,disloyal Customer,Eco,420,neutral or dissatisfied,2,3,2,2,3,2,0,0,0,2.3,275,500,385,285
+3,Loyal Customer,Eco Plus,960,satisfied,4,4,4,4,5,4,0,0,0,4.2,300,210,150,100
+4,disloyal Customer,Eco,310,satisfied,4,2,3,2,2,1,45,50,95,1.8,100,398,103,298
+5,Loyal Customer,Business,2400,satisfied,1,5,4,5,5,5,45,15,55,4.8,1000,600,400,1200
+6,Loyal Customer,Eco Plus,780,neutral or dissatisfied,3,2,3,3,2,3,10,5,15,2.7,473,308,289,400
+7,disloyal Customer,Eco,1500,satisfied,5,4,5,4,5,4,0,0,0,4.6,350,400,300,250
+8,Loyal Customer,Business,2000,neutral or dissatisfied,2,3,2,3,2,3,30,20,50,2.4,800,600,400,1200
+9,Loyal Customer,Business,2759,neutral or dissatisfied,2,2,1,4,3,1,40,20,50,2.4,1000,3200,400,1300
+10,Loyal Customer,Business,1720,satisfied,4,5,3,5,4,4,0,0,0,4.2,520,340,260,180
+11,disloyal Customer,Eco,540,neutral or dissatisfied,3,2,3,2,3,2,15,20,35,2.5,190,260,310,220
+12,Loyal Customer,Eco Plus,1120,satisfied,4,3,4,4,4,5,5,0,5,4.0,330,250,180,140
+13,Loyal Customer,Business,2980,satisfied,5,5,4,5,5,5,0,0,0,4.8,1100,780,520,1350
+14,disloyal Customer,Eco,260,neutral or dissatisfied,2,1,2,3,2,2,60,75,135,2.0,120,210,160,240
+15,Loyal Customer,Eco,890,satisfied,4,4,3,4,3,4,0,0,0,3.7,210,180,150,130
+16,disloyal Customer,Business,1980,neutral or dissatisfied,3,3,2,3,3,3,25,30,55,2.8,640,520,410,880
+17,Loyal Customer,Eco Plus,1340,satisfied,5,4,4,4,5,4,0,5,5,4.3,380,290,220,170
+18,Loyal Customer,Business,2150,neutral or dissatisfied,3,2,3,2,3,2,90,110,200,2.5,900,700,450,1250
+19,disloyal Customer,Eco,730,satisfied,4,4,4,3,4,4,0,0,0,3.8,240,310,270,200
+20,Loyal Customer,Eco,380,neutral or dissatisfied,2,3,2,2,2,3,20,10,30,2.3,150,220,180,160
+21,Loyal Customer,Business,3100,satisfied,4,4,5,5,4,5,10,0,10,4.5,1150,830,560,1400
+22,disloyal Customer,Eco Plus,650,neutral or dissatisfied,3,3,3,3,2,3,35,40,75,2.8,280,340,230,190
+23,Loyal Customer,Eco,1010,satisfied,5,5,4,4,5,5,0,0,0,4.7,260,200,170,150
+24,disloyal Customer,Business,2300,satisfied,4,3,4,4,3,4,5,5,10,3.7,700,560,430,950
+25,Loyal Customer,Eco Plus,470,neutral or dissatisfied,1,2,2,3,2,1,55,70,125,1.8,170,240,190,210
+26,Loyal Customer,Business,2640,satisfied,5,4,5,5,4,4,0,0,0,4.5,980,720,500,1300
+27,disloyal Customer,Eco,820,neutral or dissatisfied,3,2,3,2,3,3,12,8,20,2.7,200,290,240,180
+28,Loyal Customer,Eco Plus,1560,satisfied,4,5,4,5,4,4,0,0,0,4.3,420,310,240,190
+29,disloyal Customer,Eco,1190,satisfied,5,4,5,4,4,5,0,10,10,4.5,310,380,290,230
